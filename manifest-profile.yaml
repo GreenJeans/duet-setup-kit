@@ -1,7 +1,8 @@
 # The duet profile block for the kit wizard manifest
 # (wizard/manifest.yaml), extracted from the rc branch
-# claude/project-thread-6wnjxn. audit_words is the rc4 figure;
-# recompute against the target kit release before use.
+# claude/project-thread-6wnjxn. audit_words recomputed
+# 2026-12-02 against kit v0.20: modules 27,815 + platform
+# files 5,345 = 33,160, rounded to the nearest 100.
   - id: duet
     title: Duet
     platform: claude-duet

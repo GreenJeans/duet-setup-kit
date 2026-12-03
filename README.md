@@ -25,7 +25,12 @@ a rehearsal claim.
 ## Status
 
 Extracted from the kit's `claude/project-thread-6wnjxn` rc
-branch (tip `13c1b25b`) on 2026-12-02. A drift check of the
-overlay against kit v0.20 module versions is owed before
-this is offered as current; the pack's own README carries
-the rehearsal status.
+branch (tip `13c1b25b`) on 2026-12-02. Drift-checked
+against kit v0.20 the same day: every kit path the overlay
+names exists at the pin (the `kit/` paths are install
+targets), the module-05 doctor reference is already
+handled as outside-profile, and the profile audit figure
+was recomputed (33,200). The pack's own README carries the
+rehearsal status — rehearsed in part at v0.13-rc3, changed
+since; a fresh rehearsal at the v0.20 pin is the remaining
+gate before offering this as current.
