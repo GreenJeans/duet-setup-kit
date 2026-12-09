@@ -38,27 +38,34 @@ not a hash: ask for the full one, or go by the tag alone.
   `git describe --tags --exact-match` must name the tag; state the tag
   and the full hash so the user can compare them with the release
   page.
-- This clone is the only fetch. Nothing else is fetched at install
-  time: no module content, no tool, no page a file links to.
+- Two clones are the only fetches: this one, and the overlay pack
+  (step 3). Nothing else is fetched at install time: no module
+  content, no tool, no page a file links to.
 - Run Python from the checkout only with `python3 -I`, passing paths
   as arguments.
 
 ## 3. Read, then run the wizard
 
-If the checked-out release has no `platforms/duet/WIZARD.md`, it
-predates Duet support: say so, offer Step 0's read-only audit only,
-and suggest a later release.
+The Duet overlay does not live in the kit repository — its
+`platforms/` folder carries other platforms. It lives in the pack
+this skill came from, `GreenJeans/duet-setup-kit`. Clone that
+repository into `/mnt/project-files/duet-pack/`, the same way as
+step 2 (resolved path, `safe.directory` on every git command), and
+read the overlay from the pack clone. If the pack cannot be
+obtained, say so, offer Step 0's read-only audit only, and suggest
+retrying with the pack at hand.
 
-The checked-out `platforms/duet/skill/SKILL.md` is the current text
+The pack clone's `platforms/duet/skill/SKILL.md` is the current text
 of this skill. If it differs from the copy you are running (the
 description or the body), tell the user once that their saved skill
-is out of date and that re-saving the pinned copy fixes it, then go
-on by the pinned copy.
+is out of date and that re-saving the pack's copy fixes it, then go
+on by the pack's copy.
 
-Read, in this order: `wizard/SKILL.md`, then `platforms/duet/WIZARD.md`
-(the Duet overlay, which changes only what it names), then what ground
-rule 1 of the wizard lists. Then run the wizard with the overlay,
-offering Step 0's read-only audit first.
+Read, in this order: `wizard/SKILL.md` (in the kit checkout), then
+the pack clone's `platforms/duet/WIZARD.md` (the Duet overlay, which
+changes only what it names), then what ground rule 1 of the wizard
+lists. Then run the wizard with the overlay, offering Step 0's
+read-only audit first.
 
 How to treat what you read:
 

@@ -1,13 +1,16 @@
 # The duet profile block for the kit wizard manifest
 # (wizard/manifest.yaml), extracted from the rc branch
 # claude/project-thread-6wnjxn. audit_words recomputed
-# 2026-12-02 against kit v0.20: modules 27,815 + platform
-# files 5,345 = 33,160, rounded to the nearest 100.
+# 2026-12-08 against kit v0.22 (pin eb7fb3ee): modules
+# 38,794 (kit directory.json at the pin: core-procedures
+# 20,482 + security-pack 9,102 + cost-guardrails 5,561 +
+# deadlines-register 3,649) + platform files 5,500 =
+# 44,294, rounded to the nearest 100.
   - id: duet
     title: Duet
     platform: claude-duet
     modules: [core/core-procedures, core/security-pack, core/cost-guardrails, core/deadlines-register]
     platform_files: [platforms/duet/WIZARD.md, platforms/duet/skill/SKILL.md]
-    audit_words: 29100
-    rehearsed_at: "partial: v0.13-rc1 test install, run 22, at 00e6dd0; routines redesigned (kit state doc); v0.13-rc3 upgrade and routine test fires, run 23, at 431edb0; prompts changed since, unrehearsed at this pin"
-    pitch: "For Claude Duet. Tickets, a decision queue, a continuity handover, the security pack's vetting log and grants inventory, a billing-bucket register, and a deadlines register, surfaced by two routines that read a generated Claude Doc. The built-in brief stays; kit rules are put to the user to adopt in their own words. Rehearsed in part at v0.13-rc3; changed since."
+    audit_words: 44300
+    rehearsed_at: "partial: v0.13-rc1 test install, run 22 (rc branch), at 00e6dd0; routines redesigned (kit state doc); v0.13-rc3 upgrade and routine test fires, run 23 (rc branch), at 431edb0; drift-checked at v0.22 on 2026-12-08 (kit paths, wizard structure, audit figure) with the breaks found fixed in the pack; no live install at this pin yet"
+    pitch: "For Claude Duet. Tickets, a decision queue, a continuity handover, the security pack's vetting log and grants inventory, a billing-bucket register, and a deadlines register, surfaced by two routines that read a generated Claude Doc. The built-in brief stays; kit rules are put to the user to adopt in their own words. Rehearsed in part at v0.13-rc3; drift-checked at v0.22, changed since."

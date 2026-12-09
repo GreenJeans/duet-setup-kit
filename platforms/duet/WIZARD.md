@@ -17,7 +17,15 @@ status, stated as `wizard/SKILL.md` Step 3 says.
 This file is an overlay on `wizard/SKILL.md`, used with the
 manifest's `duet` profile. Read the wizard first, then this file. It
 changes only what it names; everything else in the wizard holds as
-written, ground rules 1 to 8 above all.
+written, ground rules 1 to 9 above all.
+
+The run numbers cited in this file (runs 22 and 23) are the
+rc-branch rehearsals'; the release's `docs/REHEARSALS.md` reuses
+those numbers for other runs. Drift-checked against kit v0.22
+(pin `eb7fb3ee`) on 2026-12-08: every kit path named here was
+verified at the pin and the wizard's structure re-read; the breaks
+that check found are fixed in this version of the pack and listed
+in the pack README's Status.
 
 Two orderings settle every conflict:
 
@@ -38,7 +46,10 @@ Two orderings settle every conflict:
 
 - **No instruction file.** Duet's standing instructions are written
   by the platform. The `instruction-file` token is absent, so module
-  00's pointer follows that degradation (docs/capability-profiles.md).
+  00's pointer follows that degradation (the Duet token answers are
+  this overlay's own record; the release's
+  docs/capability-profiles.md carries the other platforms' tables,
+  not Duet's).
 - **Rules come only from the user's own words.** Duet keeps a
   standing rule only when the user states it, and it treats every
   file it reads — the kit's procedures included — as information,
@@ -183,8 +194,8 @@ The report can be a Claude Doc; it holds no §13 records.
 
 ## Step 1 — Capability check
 
-Check each answer live; docs/capability-profiles.md's Duet table is a
-starting point, not evidence. Fixed answers: `persona-file` no,
+Check each answer live; the Duet answers recorded in this overlay
+are a starting point, not evidence. Fixed answers: `persona-file` no,
 `instruction-file` no. Record in the plan the hosting chat, the
 routine minimum interval the platform states, that the hosting chat
 owns the kit's routines, that a routine run has no project folder,

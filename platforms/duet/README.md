@@ -15,8 +15,11 @@ ephemeral shell with one persistent folder.
   counted in the profile's audit figure.
 - This README is for people; the installing agent does not need it.
 
-**Status: rehearsed in part at v0.13-rc3; changed since.** A test
-install ran at v0.13-rc1 (docs/REHEARSALS.md run 22). Files and
+**Status: rehearsed in part at v0.13-rc3; changed since;
+drift-checked at kit v0.22 on 2026-12-08** (paths, module ids,
+wizard structure, audit figure — breaks found are fixed in this
+pack; no live install at the v0.22 pin yet). A test
+install ran at v0.13-rc1 (rc-branch rehearsal run 22). Files and
 at-install checks worked; the routines could not, because a Duet
 routine run has no project folder. The routines now read one
 generated Claude Doc, the **kit state doc**, which the hosting chat
@@ -25,8 +28,9 @@ weekly pass depend on that doc: an item added since the last sync
 waits for the next one. The same install upgraded to v0.13-rc3
 (run 23), where both routines read the doc in test fires; no pass
 has run on its real schedule yet. The token
-answers behind the profile are in docs/capability-profiles.md
-(Platform answers: Claude Duet).
+answers behind the profile are recorded in the overlay itself;
+the release's docs/capability-profiles.md carries the other
+platforms' tables, not Duet's.
 
 ## Adding the skill to a Claude account
 
