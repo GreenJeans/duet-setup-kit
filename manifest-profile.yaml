@@ -1,16 +1,16 @@
 # The duet profile block for the kit wizard manifest
 # (wizard/manifest.yaml), extracted from the rc branch
 # claude/project-thread-6wnjxn. audit_words recomputed
-# 2026-12-08 against kit v0.22 (pin eb7fb3ee): modules
-# 38,794 (kit directory.json at the pin: core-procedures
-# 20,482 + security-pack 9,102 + cost-guardrails 5,561 +
-# deadlines-register 3,649) + platform files 5,500 =
-# 44,294, rounded to the nearest 100.
+# 2026-12-27 against kit v0.23 (pin 6f9bf3a): modules
+# 39,656 (kit directory.json at the pin: core-procedures
+# 20,813 + security-pack 9,369 + cost-guardrails 5,785 +
+# deadlines-register 3,689) + platform files 6,380 =
+# 46,036, rounded to the nearest 100.
   - id: duet
     title: Duet
     platform: claude-duet
     modules: [core/core-procedures, core/security-pack, core/cost-guardrails, core/deadlines-register]
     platform_files: [platforms/duet/WIZARD.md, platforms/duet/skill/SKILL.md]
-    audit_words: 44300
-    rehearsed_at: "partial: v0.13-rc1 test install, run 22 (rc branch), at 00e6dd0; routines redesigned (kit state doc); v0.13-rc3 upgrade and routine test fires, run 23 (rc branch), at 431edb0; drift-checked at v0.22 on 2026-12-08 (kit paths, wizard structure, audit figure) with the breaks found fixed in the pack; no live install at this pin yet"
-    pitch: "For Claude Duet. Tickets, a decision queue, a continuity handover, the security pack's vetting log and grants inventory, a billing-bucket register, and a deadlines register, surfaced by two routines that read a generated Claude Doc. The built-in brief stays; kit rules are put to the user to adopt in their own words. Rehearsed in part at v0.13-rc3; drift-checked at v0.22, changed since."
+    audit_words: 46000
+    rehearsed_at: "partial: v0.13-rc1 test install, run 22 (rc branch), at 00e6dd0; routines redesigned (kit state doc); v0.13-rc3 upgrade and routine test fires, run 23 (rc branch), at 431edb0; drift-checked at v0.22 on 2026-12-08; re-pinned and checked at v0.23 on 2026-12-27 (kit paths, wizard structure, v0.23 module install steps, audit figure; upstream.lock records the kit files); no live install at this pin yet"
+    pitch: "For Claude Duet. Tickets, a decision queue, a continuity handover, the security pack's vetting log and grants inventory, a billing-bucket register, and a deadlines register, surfaced by two routines that read a generated Claude Doc. The built-in brief stays; kit rules are put to the user to adopt in their own words. Module 00 installs lean, as reference text; five rules and a front door line are offered for the user to adopt. Rehearsed in part at v0.13-rc3; checked at v0.23, changed since."

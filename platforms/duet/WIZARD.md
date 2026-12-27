@@ -1,17 +1,20 @@
 # Duet overlay — the setup wizard on Claude Duet
 
 **Status: rehearsed in part at v0.13-rc1 and v0.13-rc3; changed
-since.** A test install ran through this overlay at v0.13-rc1
+since; checked against kit v0.23 (the Community Edition, the kit's
+final public release), unrehearsed at that pin.** A test install ran
+through this overlay at v0.13-rc1
 (`00e6dd08736ac4cdf2ff89f585f98a53bbb163c1`; docs/REHEARSALS.md run
 22): the files and at-install checks worked, the routines could not
 reach the project folder. The kit state doc (below) replaced that
 design, and the same install upgraded to v0.13-rc3
 (`431edb0e753cdd5b7290f01fef1b3dd5076999b6`; run 23): both routines
 read the doc in test fires and a sync recorded their posts. The
-routine prompts were tightened after run 23, so this text is
-unrehearsed at this pin. The plan says so in these words: "Duet
-profile and overlay: rehearsed in part at v0.13-rc3; changed since —
-unrehearsed at this pin." Each module keeps its own rehearsal
+routine prompts were tightened after run 23, and this version adds
+the v0.23 module changes, a lean module 00, and the rules list, so
+this text is unrehearsed at this pin. The plan says so in these
+words: "Duet profile and overlay: rehearsed in part at v0.13-rc3;
+changed since — unrehearsed at this pin." Each module keeps its own rehearsal
 status, stated as `wizard/SKILL.md` Step 3 says.
 
 This file is an overlay on `wizard/SKILL.md`, used with the
@@ -21,11 +24,14 @@ written, ground rules 1 to 9 above all.
 
 The run numbers cited in this file (runs 22 and 23) are the
 rc-branch rehearsals'; the release's `docs/REHEARSALS.md` reuses
-those numbers for other runs. Drift-checked against kit v0.22
-(pin `eb7fb3ee`) on 2026-12-08: every kit path named here was
-verified at the pin and the wizard's structure re-read; the breaks
-that check found are fixed in this version of the pack and listed
-in the pack README's Status.
+those numbers for other runs. Checked against kit v0.23 (pin
+`6f9bf3aff1c2250bdeb7f12397bbdb840fa55c05`) on 2026-12-27: every
+kit path named here exists at the pin, the wizard still has ground
+rules 1 to 9 and questions Q1 to Q8, and the v0.23 install steps of
+modules 00, 06 and 09 are mapped below. The pack's `upstream.lock`
+records the sha256 of every kit file this profile reads or installs,
+and the bootstrap skill checks the checkout against it before the
+wizard starts; a mismatch stops the install (ground rule 2).
 
 Two orderings settle every conflict:
 
@@ -266,23 +272,45 @@ wizard says. Besides everything the wizard lists, it carries:
    say. List only what Duet's built-in rules do not already cover.
    No line may relax a confirmation; a line can only add care. The
    plan says: approving the plan does not adopt these. Each is
-   adopted only when the user states it in their own words — or
-   accepts it where Duet offers a card for that kind of rule — and
-   the wizard never writes one into memory from this file. The
-   default list, for the user to keep, edit, or drop:
-   - "Kit files live in the project folder under kit/. Before kit
-     work, read the file it concerns." (the front door; module 00)
-   - "After changing a kit file, offer to sync the kit state doc."
-     (keeps the routines' view current; an offer, never a sync on
-     its own)
-   - "Non-urgent kit decisions go in the kit decision queue, and I
-     clear them by number." (§3)
-   - "When a workstream closes, run the close-out in the kit's
-     procedures before archiving it." (§9)
-   - "Before I add a skill, plugin, or connector, vet it at a pinned
-     version and log it in the kit's vetting log." (module 06)
-   - "Before a long or heavy run, say which billing bucket it draws
-     on." (module 09, rule 2)
+   adopted only when the user states it in their own words, or
+   accepts it where Duet offers a card for that kind of rule, and
+   the wizard never writes one into memory from this file. This is
+   the kit's own pattern for platforms with no instruction file
+   (the memory-seed list in `platforms/grok/WIZARD.md`): the agent
+   proposes each line, the user says it, and the plan records their
+   words.
+
+   **Where to adopt them.** A rule stated in a chat reaches only that
+   chat's sessions. Rules meant for every session, which these are,
+   go in the user's main chat. If the kit is hosted in a side
+   channel, the plan says so and asks the user to state them in the
+   main chat; the front door line also goes in the hosting chat, so
+   kit work there finds `kit/`.
+
+   **The front door** (module 00 Step 5's carrying surface, needed
+   for the kit to be found at all):
+   - "Kit files live in the <hosting chat>'s folder under kit/.
+     Before kit work, read the file it concerns."
+
+   **The five rules**, for the user to keep, edit, or drop:
+   - "Before I add a skill, plugin, or connector, pin its version,
+     read it in full, and log it in the kit's vetting log." (§10,
+     module 06; Duet has no vetting step of its own)
+   - "Before a long or heavy run, such as an install or an audit,
+     say roughly how much it reads and which billing bucket it
+     draws on." (§12, module 09 rule 2)
+   - "Keep document and account numbers out of memory, Docs, pages
+     and routine posts; they stay in the kit files." (§13; keeps the
+     kit state doc honest)
+   - "Retitle a sensitive file or page to a neutral name before
+     sharing it." (§10; titles leak through previews)
+   - "When syncing the kit doc, tell me if a kit routine's post is
+     missing 48 hours past its schedule." (§4, detector silence)
+
+   Not offered, because Duet's own rules already cover them or they
+   need a module this profile does not install: §2 tickets, §5 the
+   brief, §6 memory, §7 ground truth, §8 abort on mismatch, §11 the
+   audit cadence (module 05).
 4. **What is a record, not a front door.** `INSTRUCTIONS.md` exists
    and nothing loads it; the procedures bind a session that reads
    them. Say which rules Duet already enforces on its own (§2's
@@ -323,14 +351,45 @@ declines leaves its piece as reference text; record that in the plan.
 - Adopted rules: record each in the plan in the user's own words,
   with the date. A line the user changes is recorded as they said it.
 
-**Module 00.** Install as written, with these placements:
+**Module 00: lean, as reference text.** On Duet the procedures bind
+nothing by being installed (Duet facts, above), so module 00 installs
+lean, as the kit's other no-instruction-file platforms do: the files
+the other modules lean on are written, the procedures file is
+reference text, and the only rules that bind are the ones the user
+adopts (Step 4). Concretely:
 
+- Written: the procedures file (Step 1), the decision queue and its
+  numbered register (Step 3), each workstream's SCOPE and
+  `tickets.md` (Step 4), the `INSTRUCTIONS.md` record (Step 5),
+  `JOBS.md` (Step 6), the handover (Step 7), and the three tools
+  (Step 8).
+- Not installed: `skills/goal-loop/SKILL.md`. A skill reaches Duet
+  only when the user adds it to their Claude account, which is a
+  vetting item of its own (module 06); the plan names it as
+  available in the checkout. The per-task templates stay in the
+  checkout, as Step 8 says.
+- Walked through with the user: only the procedures' sections that
+  the other three modules and the five rules point at (§2 to §4,
+  §9, §10, §12, §13), plus the numbered register and the verifier
+  gate from Mechanical forms. The rest (§14 to §23 and the other
+  mechanical forms) is read, as ground rule 1 requires, and stays
+  reference text; the plan says so in one line.
+
+The placements, step by step:
+
+- Step 1: the Local configuration's injected-file budgets (§17)
+  read "None: Duet injects no workspace file into every turn"; the
+  main instruction file reads "kit/INSTRUCTIONS.md (a record; Duet
+  has no instruction file)"; the brief time reads "Duet's built-in
+  brief (the platform's; not held to §5)".
 - Step 2 (Q2): (b) installs §2 as written. A ticket's exact action,
   total, fallback, and content-exclusion list are what the agent
   shows when it asks for Duet's confirmation; the confirmation is the
   approval, and it stays one execution.
 - Step 3: the decision queue is `kit/decision-queue.md`, numbered as
-  the template says. It is surfaced by the weekly pass from the doc
+  the template says. Its register's state directory is
+  `kit/state/`, the one place in the project folder that survives
+  (pass it as `--state-dir`); the plan records it. It is surfaced by the weekly pass from the doc
   (§3's "normally in the morning brief" reads, on Duet, "in the kit's
   weekly pass"). Duet's Tasks page is not a second queue: an item
   that waits on the user is in the queue, and the pass names it.
@@ -340,31 +399,41 @@ declines leaves its piece as reference text; record that in the plan.
   not count, and neither does a pass with no test item in the queue;
   the plan says when the test item goes in. The ledger row keeps its
   install + 7 days `due:` date, as VERIFY.md says.
-- Step 4: each workstream's `SCOPE.md` lives at
-  `kit/scopes/<slug>/SCOPE.md` in the hosting chat's folder, naming
-  its home (Q7). A channel's own session cannot open it by path; it
+- Step 4: each workstream's `SCOPE.md` and `tickets.md` live at
+  `kit/scopes/<slug>/` in the hosting chat's folder, naming its home
+  (Q7). A channel's own session cannot open it by path; it
   reads it through Duet's tools for other chats' files (they worked
   from a channel at v0.13-rc1), or the user opens it from the hosting
   chat.
 - Step 5: create `kit/INSTRUCTIONS.md` with the pointer line and the
   `ext:instruction-pointer` anchor pair, as written. It is the record
-  of what the front door says. The front door itself is the first
-  rule in Rules to adopt; the plan names it as the carrying surface.
+  of what the front door says. The front door itself is the front door
+  line in Rules to adopt; the plan names it as the carrying surface.
 - Step 6: `kit/JOBS.md`, from the template.
 - Step 7: `kit/continuity-handover.md`, filled with the user. Its
   "how to pause the agent" field names Duet's own controls: ask the
   hosting chat to pause or delete the kit's routines, disconnect
   connectors in settings, and archive the channel. Third-party
   contacts in it are §13 records; the file stays in the kit folder.
-- Step 8: copy the tools into `kit/tools/`. The verifier gate's
-  smoke check runs in the shell as written.
+- Step 8: copy `verify_done.py`, `compact_error.py` and
+  `numbered_register.py` into `kit/tools/`, then run Step 3's
+  register `init`. The verifier gate's smoke check runs in the shell
+  as written. Run each with `python3 -I`, passing paths as arguments.
 - §5 describes the kit's own brief, which this profile does not
   install. Duet's built-in brief is the platform's and is not held to
   §5; the plan says so.
 
 **Module 06.** Install as written. `kit/security/VETTING.md` opens
 with this kit's vetting entry: the source, the full commit hash, and
-an honest read scope — this overlay and the bootstrap skill included.
+an honest read scope, this overlay, the bootstrap skill and the
+pack's commit included, with the `upstream.lock` check's result.
+`kit/security/CREDENTIAL-INVENTORY.md`'s first sweep lists each
+connector Duet shows, with its write policy; retained raw history
+and per-scope use are rows marked *not observable* (Duet shows no
+such log to the agent), and the user reads what only their settings
+page shows. The shell gate's two files are copied into
+`kit/tools/` as Step 5 says; Duet executes nothing when a skill
+loads, so the plan records why no registration happened.
 The monthly standing-grants inventory runs as its own job, from the
 module's job template, on the monthly routine. On Duet the run reads
 the connectors it can see and each one's write policy, compares them
@@ -375,8 +444,14 @@ and the user reads it. A skill, plugin, or connector the user adds to
 Duet later is a vetting item like any other: pin, read in full, log,
 then add.
 
-**Module 09.** Install as written, with the register in §12 of the
-installed procedures. The Claude plan is one surface in the register:
+**Module 09.** Install as written: the bucket register from its
+template, the §12 rule and register at the `ext:billing-buckets`
+anchor, the coordination-cost ledger at `kit/coordination-cost.md`,
+and a caps file only for metered lanes the user names. The
+subscription is not a metered lane the agent can cap: its register
+row is marked "no in-path breaker" (rule 9, degraded mode), and the
+ledger's poll-budget line says Duet keeps no poll record the agent
+can read. The Claude plan is one surface in the register:
 bucket "Claude subscription", usage page "read by the user in Claude's
 settings", cap "the plan's own limits; the agent does not read them".
 Any API organization, router, or other provider the user's agents
@@ -452,7 +527,10 @@ ledger.
 
 ## Lifecycle on Duet
 
-- **Upgrade:** UPGRADING.md, in the checkout. Step 4's conflict list
+- **Upgrade:** the kit's public repository is archived at v0.23, so
+  no newer public pin will come. An upgrade goes only to a pin the
+  pack has been re-checked against: a new `upstream.lock` and a new
+  pack commit, never a kit tag on its own. UPGRADING.md, in the checkout. Step 4's conflict list
   comes from the plan's baseline by hand: `kit_doctor.py` ships with
   module 05, outside this profile. For each `- installed:` line not
   marked `accumulating`, compare `sha256sum` of the file with the

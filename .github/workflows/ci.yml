@@ -1,0 +1,24 @@
+name: ci
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 14 * * 1"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Clone the kit at the locked release
+        run: |
+          tag=$(sed -n 's/^tag: //p' upstream.lock)
+          git clone --quiet --branch "$tag" --depth 1 https://github.com/GreenJeans/muse-setup-kit.git "$RUNNER_TEMP/kit"
+      - name: Check the lock
+        run: python3 -I tools/check_lock.py --lock upstream.lock --kit "$RUNNER_TEMP/kit"
+      - name: Tests
+        env:
+          KIT_CHECKOUT: ${{ runner.temp }}/kit
+        run: python3 -I -m unittest discover -s tools/tests -v

@@ -14,9 +14,13 @@ out says what that rehearsal covers. Say so once, before starting.
 
 ## 1. Ask which release
 
-Ask the user which release they want: a tag (for example `v0.13`),
+Ask the user which release they want: a tag (for example `v0.23`),
 "the latest", or the full commit hash from the release page. For "the
-latest", check out the newest release tag and state it. Never use the
+latest", check out the newest release tag and state it. The kit's
+public repository is archived at v0.23, its final release, and this
+pack is checked against one release at a time (its `upstream.lock`,
+step 3); a release the lock does not name stops at step 3, and you
+say which release the pack supports. Never use the
 repository's default branch or an untagged commit. A short hash is
 not a hash: ask for the full one, or go by the tag alone.
 
@@ -53,7 +57,18 @@ repository into `/mnt/project-files/duet-pack/`, the same way as
 step 2 (resolved path, `safe.directory` on every git command), and
 read the overlay from the pack clone. If the pack cannot be
 obtained, say so, offer Step 0's read-only audit only, and suggest
-retrying with the pack at hand.
+retrying with the pack at hand. State the pack's full commit
+(`git rev-parse HEAD` in the pack clone) so the user can compare it
+with the pack's repository, and record it in the plan.
+
+Then check the kit checkout against the pack's lock:
+
+    python3 -I <pack clone>/tools/check_lock.py --lock <pack clone>/upstream.lock --kit <resolved kit checkout>
+
+It must print `lock: ok`. Any other output means the checkout is not
+the release the pack was checked against, or a kit file differs from
+what the pack recorded: show the output to the user and stop. Nothing
+is installed from a checkout that fails the lock.
 
 The pack clone's `platforms/duet/skill/SKILL.md` is the current text
 of this skill. If it differs from the copy you are running (the

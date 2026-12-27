@@ -9,16 +9,18 @@ ephemeral shell with one persistent folder.
   `duet` profile (modules 00, 06, 09, 10). The installing agent reads
   it after the wizard. It is counted in the profile's audit figure.
 - `skill/SKILL.md` — a thin bootstrap packaged as a Claude skill. It
-  asks the user for a release, clones and verifies it, and hands over
-  to the wizard and the overlay at that pin. It carries no module
+  asks the user for a release, clones the kit and this pack, checks
+  the kit against the pack's `upstream.lock`, and hands over to the
+  wizard and the overlay at that pin. It carries no module
   content, so it does not need a new copy for each release. It is
   counted in the profile's audit figure.
 - This README is for people; the installing agent does not need it.
 
 **Status: rehearsed in part at v0.13-rc3; changed since;
-drift-checked at kit v0.22 on 2026-12-08** (paths, module ids,
-wizard structure, audit figure — breaks found are fixed in this
-pack; no live install at the v0.22 pin yet). A test
+checked against kit v0.23 on 2026-12-27** (paths, module ids,
+wizard structure, the v0.23 module install steps, audit figure;
+the pack's `upstream.lock` records every kit file the profile
+reads or installs; no live install at the v0.23 pin yet). A test
 install ran at v0.13-rc1 (rc-branch rehearsal run 22). Files and
 at-install checks worked; the routines could not, because a Duet
 routine run has no project folder. The routines now read one
